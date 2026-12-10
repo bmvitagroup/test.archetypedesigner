@@ -1,0 +1,1344 @@
+archetype (adl_version=1.4; uid=d0e7812c-bcc6-43e5-81c4-1ee1d089936c)
+	openEHR-EHR-OBSERVATION.womac-spanish_sf.v0
+specialize
+	openEHR-EHR-OBSERVATION.womac.v0
+
+concept
+	[at0000.1]
+
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["de"] = <
+			language = <[ISO_639-1::de]>
+			author = <
+			>
+		>
+		["pt-pt"] = <
+			language = <[ISO_639-1::pt-pt]>
+			author = <
+			>
+		>
+		["fr"] = <
+			language = <[ISO_639-1::fr]>
+			author = <
+			>
+		>
+	>
+
+description
+	original_author = <
+		["date"] = <"2024-02-01">
+		["name"] = <"Vanessa Pereira">
+		["organisation"] = <"Luxembourg Institute of Health (LIH)">
+		["email"] = <"vanessapereira@pm.me">
+	>
+	lifecycle_state = <"unmanaged">
+	details = <
+		["de"] = <
+			language = <[ISO_639-1::de]>
+			copyright = <"© openEHR Foundation">
+		>
+		["pt-pt"] = <
+			language = <[ISO_639-1::pt-pt]>
+			keywords = <"*Spanish WOMAC short-form, Western Ontario and McMaster Universities Arthritis Index, Arthritis, Knee, hip, Osteoarthritis, PROM, short-form, spanish, Bilbao, Spain (en)", ...>
+			copyright = <"© openEHR Foundation">
+			use = <"*The spanish WOMAC short-form can be taken on paper, over the telephone or computer. The test questions are scored on a scale of 0-4, which correspond to: None (0), Mild (1), Moderate (2), Severe (3), and Extreme (4). The scores for each subscale are summed up, with a possible score range of 0-12 for Pain, and 0-32 for Physical Function. Usually a sum of the scores for all three subscales gives a total WOMAC score (0-44), however there are other methods that have been used to combine scores. Higher scores on the WOMAC indicate worse pain, stiffness, and functional limitations.
+ (en)">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To assess osteoarthritis-related disability in the hip and/or knee based on patients' and experts' opinions">
+			keywords = <"Spanish WOMAC short-form, Western Ontario and McMaster Universities Arthritis Index, Arthritis, Knee, hip, Osteoarthritis, PROM, short-form, spanish, Bilbao, Spain", ...>
+			use = <"The spanish WOMAC short-form can be taken on paper, over the telephone or computer. The test questions are scored on a scale of 0-4, which correspond to: None (0), Mild (1), Moderate (2), Severe (3), and Extreme (4). The scores for each subscale are summed up, with a possible score range of 0-12 for Pain, and 0-32 for Physical Function. Usually a sum of the scores for all three subscales gives a total WOMAC score (0-44), however there are other methods that have been used to combine scores. Higher scores on the WOMAC indicate worse pain, stiffness, and functional limitations.
+">
+		>
+		["fr"] = <
+			language = <[ISO_639-1::fr]>
+			copyright = <"© openEHR Foundation">
+		>
+	>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["references"] = <"- Bilbao et al.: Validation of a proposed WOMAC short form for patients with hip osteoarthritis. Health and Quality of Life Outcomes 2011 9:75 (doi:10.1186/1477-7525-9-75)
+- Tubach F, Baron G, Falissard B, et al. Using patients' and rheumatologists' opinions to specify a short form of the WOMAC function subscale. Ann Rheum Dis. 2005 Jan;64(1):75-9 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1755192/)
+- Baron G, Tubach F, Ravaud P, et al. Validation of a short form of the Western Ontario and McMaster Universities Osteoarthritis Index function subscale in hip and knee osteoarthritis. Arthritis Rheum. 2007 May 15;57(4):633-8 (https://onlinelibrary.wiley.com/doi/epdf/10.1002/art.22685)">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"718e80e4713d3a37802d670787a82764">
+		["build_uid"] = <"46274511-3f7d-3476-ba01-73db2a27c949">
+	>
+
+definition
+	OBSERVATION[at0000.1] matches {    -- Spanish Western Ontario and McMaster Universities Arthritis Index short-form (Spanish WOMAC SF)
+		data matches {
+			HISTORY[at0001] matches {    -- History
+				events cardinality matches {1..*; unordered} matches {
+					INTERVAL_EVENT[at0002.1] occurrences matches {0..*} matches {    -- During the last 48 hours
+						data matches {
+							ITEM_TREE[at0003] matches {    -- Tree
+								items cardinality matches {0..*; unordered} matches {
+									CLUSTER[at0004] occurrences matches {0..1} matches {    -- Pain
+										items cardinality matches {1..*; unordered} matches {
+											ELEMENT[at0007] occurrences matches {0..1} matches {    -- Walking on a flat surface
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0013] occurrences matches {0..1} matches {    -- Going up or down stairs
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0014.1] occurrences matches {0..0} matches {    -- At night while in bed
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0015] occurrences matches {0..1} matches {    -- Sitting or lying
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0016.1] occurrences matches {0..0} matches {    -- Standing upright
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+										}
+									}
+									CLUSTER[at0005.1] occurrences matches {0..0} matches {    -- Stiffness
+										items cardinality matches {1..*; unordered} matches {
+											ELEMENT[at0017.1] occurrences matches {0..0} matches {    -- Morning stiffness
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0018.1] occurrences matches {0..0} matches {    -- Stiffness occurring later in the day
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+										}
+									}
+									CLUSTER[at0006] occurrences matches {0..1} matches {    -- Physical function
+										items cardinality matches {1..*; unordered} matches {
+											ELEMENT[at0019] occurrences matches {0..1} matches {    -- Descending stairs
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0020] occurrences matches {0..1} matches {    -- Ascending stairs
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0021] occurrences matches {0..1} matches {    -- Rising from sitting
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0022.1] occurrences matches {0..0} matches {    -- Standing
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0023.1] occurrences matches {0..0} matches {    -- Bending to floor
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0024] occurrences matches {0..1} matches {    -- Walking on flat surface
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0025] occurrences matches {0..1} matches {    -- Getting in or out of the car
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0026] occurrences matches {0..1} matches {    -- Going shopping
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0027] occurrences matches {0..1} matches {    -- Putting on socks
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0028.1] occurrences matches {0..0} matches {    -- Lying in bed
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0029.1] occurrences matches {0..0} matches {    -- Taking off socks
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0030.1] occurrences matches {0..0} matches {    -- Rising from bed
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0031.1] occurrences matches {0..0} matches {    -- Getting in or out of bath
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0032.1] occurrences matches {0..0} matches {    -- Sitting
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0033] occurrences matches {0..1} matches {    -- Getting in or out of toilet
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0034.1] occurrences matches {0..0} matches {    -- Heavy domestic duties
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+											ELEMENT[at0035.1] occurrences matches {0..0} matches {    -- Light domestic duties
+												value matches {
+													0|[local::at0008],
+													1|[local::at0009],
+													2|[local::at0010],
+													3|[local::at0011],
+													4|[local::at0012]
+												}
+											}
+										}
+									}
+									ELEMENT[at0036.1] matches {    -- Total score
+										value matches {
+											DV_COUNT matches {
+												magnitude matches {|0..44|}
+											}
+										}
+									}
+								}
+							}
+						}
+						width matches {
+							DV_DURATION matches {
+								value matches {PT48H}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0037] matches {    -- Item tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0038] occurrences matches {0..*} matches {    -- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000.1"] = <
+					text = <"Spanish Western Ontario and McMaster Universities Arthritis Index short-form (Spanish WOMAC SF)">
+					description = <"The Spanish Western Ontario and McMaster Universities Arthritis Index short-form (Spanish WOMAC SF) is a reduced version of the Western Ontario and McMaster Universities Arthritis Index (WOMAC). It has 11 items comparing with the original 24 items, where the main outcome is to reduce the redundancy of some dimensions (pain, stiffness and physical function) and the low response rate from the patients, based on study from patients and experts opinions. 
+It is used in the evaluation of Hip and Knee Osteoarthritis. It is a self-administered questionnaire consisting of 11 items divided into 2 subscales:
+- Pain (3 items): during walking, using stairs, sitting or lying.
+- Physical Function (8 items): using stairs, rising from sitting, walking, getting in / out of a car, shopping, putting on socks, getting on / off toilet.
+The spanish WOMAC short form Index was developed in 2011.">
+				>
+				["at0014.1"] = <
+					text = <"At night while in bed">
+					description = <"">
+				>
+				["at0016.1"] = <
+					text = <"Standing upright">
+					description = <"">
+				>
+				["at0005.1"] = <
+					text = <"Stiffness">
+					description = <"This sectopm concern the amount of joint stiffness (not pain) the patient are currently experiencing in his hips and/or knees.
+
+Stiffness is a sensation of restriction or slowness in the ease with which you move your joints.">
+				>
+				["at0017.1"] = <
+					text = <"Morning stiffness">
+					description = <"Original question: How severe is your stiffness after first wakening in the morning?">
+				>
+				["at0018.1"] = <
+					text = <"Stiffness occurring later in the day">
+					description = <"">
+					comment = <"Original question: How severe is your stiffness after sitting, lying, or resting later in the day?">
+				>
+				["at0022.1"] = <
+					text = <"Standing">
+					description = <"">
+				>
+				["at0023.1"] = <
+					text = <"Bending to floor">
+					description = <"">
+				>
+				["at0028.1"] = <
+					text = <"Lying in bed">
+					description = <"">
+				>
+				["at0029.1"] = <
+					text = <"Taking off socks">
+					description = <"">
+				>
+				["at0030.1"] = <
+					text = <"Rising from bed">
+					description = <"">
+				>
+				["at0031.1"] = <
+					text = <"Getting in or out of bath">
+					description = <"">
+				>
+				["at0032.1"] = <
+					text = <"Sitting">
+					description = <"">
+				>
+				["at0034.1"] = <
+					text = <"Heavy domestic duties">
+					description = <"">
+				>
+				["at0035.1"] = <
+					text = <"Light domestic duties">
+					description = <"">
+				>
+				["at0036.1"] = <
+					text = <"Total score">
+					description = <"">
+				>
+				["at0000"] = <
+					text = <"Western Ontario and McMaster Universities Arthritis Index (WOMAC)">
+					description = <"The Western Ontario and McMaster Universities Arthritis Index (WOMAC) is widely used in the evaluation of Hip and Knee Osteoarthritis. It is a self-administered questionnaire consisting of 24 items divided into 3 subscales:
+- Pain (5 items): during walking, using stairs, in bed, sitting or lying, and standing upright
+- Stiffness (2 items): after first waking and later in the day
+- Physical Function (17 items): using stairs, rising from sitting, standing, bending, walking, getting in / out of a car, shopping, putting on / taking off socks, rising from bed, lying in bed, getting in / out of bath, sitting, getting on / off toilet, heavy domestic duties, light domestic duties
+WOMAC Index was developed in 1982 at Western Ontario and McMaster Universities. WOMAC is available in over 65 languages and has been linguistically validated.">
+				>
+				["at0001"] = <
+					text = <"History">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"During the last 48 hours">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Pain">
+					description = <"This section concern the amount of pain the patient currently experiencing due to arthritis in the hips and/or knees.
+
+Original introduction question: \"How much pain do you have?\"">
+				>
+				["at0005"] = <
+					text = <"Stiffness">
+					description = <"This section concern the amount of joint stiffness (not pain) the patient are currently experiencing in his hips and/or knees.
+
+Stiffness is a sensation of restriction or slowness in the ease with which you move your joints.">
+				>
+				["at0006"] = <
+					text = <"Physical function">
+					description = <"This section concern the patient’s physical function. By this it means the patient’s ability to move around and to look after himself.
+
+For each of the following activities, the patient should indicate the degree of difficulty he is currently experiencing due to arthritis in the hips and/or knees.
+
+Original introduction question: \"What degree of difficulty do you have with?\"">
+				>
+				["at0007"] = <
+					text = <"Walking on a flat surface">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"None">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"Slight">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Moderate">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Severe">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"Extreme">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"Going up or down stairs">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"At night while in bed">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"Sitting or lying">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"Standing upright">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"Morning stiffness">
+					description = <"Original question: How severe is your stiffness after first wakening in the morning?">
+				>
+				["at0018"] = <
+					text = <"Stiffness occurring later in the day">
+					description = <"">
+					comment = <"Original question: How severe is your stiffness after sitting, lying, or resting later in the day?">
+				>
+				["at0019"] = <
+					text = <"Descending stairs">
+					description = <"">
+				>
+				["at0020"] = <
+					text = <"Ascending stairs">
+					description = <"">
+				>
+				["at0021"] = <
+					text = <"Rising from sitting">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"Standing">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"Bending to floor">
+					description = <"">
+				>
+				["at0024"] = <
+					text = <"Walking on flat surface">
+					description = <"">
+				>
+				["at0025"] = <
+					text = <"Getting in or out of the car">
+					description = <"">
+				>
+				["at0026"] = <
+					text = <"Going shopping">
+					description = <"">
+				>
+				["at0027"] = <
+					text = <"Putting on socks">
+					description = <"">
+				>
+				["at0028"] = <
+					text = <"Lying in bed">
+					description = <"">
+				>
+				["at0029"] = <
+					text = <"Taking off socks">
+					description = <"">
+				>
+				["at0030"] = <
+					text = <"Rising from bed">
+					description = <"">
+				>
+				["at0031"] = <
+					text = <"Getting in or out of bath">
+					description = <"">
+				>
+				["at0032"] = <
+					text = <"Sitting">
+					description = <"">
+				>
+				["at0033"] = <
+					text = <"Getting in or out of toilet">
+					description = <"">
+				>
+				["at0034"] = <
+					text = <"Heavy domestic duties">
+					description = <"">
+				>
+				["at0035"] = <
+					text = <"Light domestic duties">
+					description = <"">
+				>
+				["at0036"] = <
+					text = <"Total score">
+					description = <"">
+				>
+				["at0037"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0038"] = <
+					text = <"Extension">
+					description = <"Additional information required to extend the model with local content or to align with other reference models or formalisms.">
+					comment = <"For example: local information requirements; or additional metadata to align with FHIR.">
+				>
+				["at0002.1"] = <
+					text = <"During the last 48 hours">
+					description = <"@ internal @">
+				>
+			>
+		>
+		["pt-pt"] = <
+			items = <
+				["at0000.1"] = <
+					text = <"*Spanish Western Ontario and McMaster Universities Arthritis Index short-form (Spanish WOMAC SF) (en)">
+					description = <"*The Spanish Western Ontario and McMaster Universities Arthritis Index short-form (Spanish WOMAC SF) is a reduced version of the Western Ontario and McMaster Universities Arthritis Index (WOMAC). It has 11 items comparing with the original 24 items, where the main outcome is to reduce the redundancy of some dimensions (pain, stiffness and physical function) and the low response rate from the patients, based on study from patients and experts opinions. 
+It is used in the evaluation of Hip and Knee Osteoarthritis. It is a self-administered questionnaire consisting of 11 items divided into 2 subscales:
+- Pain (3 items): during walking, using stairs, sitting or lying.
+- Physical Function (8 items): using stairs, rising from sitting, walking, getting in / out of a car, shopping, putting on socks, getting on / off toilet.
+The spanish WOMAC short form Index was developed in 2011. (en)">
+				>
+				["at0014.1"] = <
+					text = <"*At night while in bed (en)">
+					description = <"">
+				>
+				["at0016.1"] = <
+					text = <"*Standing upright (en)">
+					description = <"">
+				>
+				["at0005.1"] = <
+					text = <"*Stiffness (en)">
+					description = <"*This sectopm concern the amount of joint stiffness (not pain) the patient are currently experiencing in his hips and/or knees.
+
+Stiffness is a sensation of restriction or slowness in the ease with which you move your joints. (en)">
+				>
+				["at0017.1"] = <
+					text = <"*Morning stiffness (en)">
+					description = <"*Original question: How severe is your stiffness after first wakening in the morning? (en)">
+				>
+				["at0018.1"] = <
+					text = <"*Stiffness occurring later in the day (en)">
+					description = <"">
+					comment = <"*Original question: How severe is your stiffness after sitting, lying, or resting later in the day? (en)">
+				>
+				["at0022.1"] = <
+					text = <"*Standing (en)">
+					description = <"">
+				>
+				["at0023.1"] = <
+					text = <"*Bending to floor (en)">
+					description = <"">
+				>
+				["at0028.1"] = <
+					text = <"*Lying in bed (en)">
+					description = <"">
+				>
+				["at0029.1"] = <
+					text = <"*Taking off socks (en)">
+					description = <"">
+				>
+				["at0030.1"] = <
+					text = <"*Rising from bed (en)">
+					description = <"">
+				>
+				["at0031.1"] = <
+					text = <"*Getting in or out of bath (en)">
+					description = <"">
+				>
+				["at0032.1"] = <
+					text = <"*Sitting (en)">
+					description = <"">
+				>
+				["at0034.1"] = <
+					text = <"*Heavy domestic duties (en)">
+					description = <"">
+				>
+				["at0035.1"] = <
+					text = <"*Light domestic duties (en)">
+					description = <"">
+				>
+				["at0036.1"] = <
+					text = <"*Total score (en)">
+					description = <"">
+				>
+				["at0000"] = <
+					text = <"*Western Ontario and McMaster Universities Arthritis Index (WOMAC) (en)">
+					description = <"*The Western Ontario and McMaster Universities Arthritis Index (WOMAC) is widely used in the evaluation of Hip and Knee Osteoarthritis. It is a self-administered questionnaire consisting of 24 items divided into 3 subscales:
+- Pain (5 items): during walking, using stairs, in bed, sitting or lying, and standing upright
+- Stiffness (2 items): after first waking and later in the day
+- Physical Function (17 items): using stairs, rising from sitting, standing, bending, walking, getting in / out of a car, shopping, putting on / taking off socks, rising from bed, lying in bed, getting in / out of bath, sitting, getting on / off toilet, heavy domestic duties, light domestic duties
+WOMAC Index was developed in 1982 at Western Ontario and McMaster Universities. WOMAC is available in over 65 languages and has been linguistically validated. (en)">
+				>
+				["at0001"] = <
+					text = <"History">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"During the last 48 hours">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"*Pain (en)">
+					description = <"*This section concern the amount of pain the patient currently experiencing due to arthritis in the hips and/or knees.
+
+Original introduction question: \"How much pain do you have?\" (en)">
+				>
+				["at0005"] = <
+					text = <"*Stiffness (en)">
+					description = <"*This sectopm concern the amount of joint stiffness (not pain) the patient are currently experiencing in his hips and/or knees.
+
+Stiffness is a sensation of restriction or slowness in the ease with which you move your joints. (en)">
+				>
+				["at0006"] = <
+					text = <"*Physical function (en)">
+					description = <"*This section concern the patient’s physical function. By this it means the patient’s ability to move around and to look after himself.
+
+For each of the following activities, the patient should indicate the degree of difficulty he is currently experiencing due to arthritis in the hips and/or knees.
+
+Original introduction question: \"What degree of difficulty do you have with?\" (en)">
+				>
+				["at0007"] = <
+					text = <"*Walking on a flat surface (en)">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"*None (en)">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"*Slight (en)">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"*Moderate (en)">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"*Severe (en)">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"*Extreme (en)">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"*Going up or down stairs (en)">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"*At night while in bed (en)">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"*Sitting or lying (en)">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"*Standing upright (en)">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"*Morning stiffness (en)">
+					description = <"*Original question: How severe is your stiffness after first wakening in the morning? (en)">
+				>
+				["at0018"] = <
+					text = <"*Stiffness occurring later in the day (en)">
+					description = <"">
+					comment = <"*Original question: How severe is your stiffness after sitting, lying, or resting later in the day? (en)">
+				>
+				["at0019"] = <
+					text = <"*Descending stairs (en)">
+					description = <"">
+				>
+				["at0020"] = <
+					text = <"*Ascending stairs (en)">
+					description = <"">
+				>
+				["at0021"] = <
+					text = <"*Rising from sitting (en)">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"*Standing (en)">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"*Bending to floor (en)">
+					description = <"">
+				>
+				["at0024"] = <
+					text = <"*Walking on flat surface (en)">
+					description = <"">
+				>
+				["at0025"] = <
+					text = <"*Getting in or out of the car (en)">
+					description = <"">
+				>
+				["at0026"] = <
+					text = <"*Going shopping (en)">
+					description = <"">
+				>
+				["at0027"] = <
+					text = <"*Putting on socks (en)">
+					description = <"">
+				>
+				["at0028"] = <
+					text = <"*Lying in bed (en)">
+					description = <"">
+				>
+				["at0029"] = <
+					text = <"*Taking off socks (en)">
+					description = <"">
+				>
+				["at0030"] = <
+					text = <"*Rising from bed (en)">
+					description = <"">
+				>
+				["at0031"] = <
+					text = <"*Getting in or out of bath (en)">
+					description = <"">
+				>
+				["at0032"] = <
+					text = <"*Sitting (en)">
+					description = <"">
+				>
+				["at0033"] = <
+					text = <"*Getting in or out of toilet (en)">
+					description = <"">
+				>
+				["at0034"] = <
+					text = <"*Heavy domestic duties (en)">
+					description = <"">
+				>
+				["at0035"] = <
+					text = <"*Light domestic duties (en)">
+					description = <"">
+				>
+				["at0036"] = <
+					text = <"*Total score (en)">
+					description = <"">
+				>
+				["at0037"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0038"] = <
+					text = <"*Extension (en)">
+					description = <"*Additional information required to extend the model with local content or to align with other reference models or formalisms. (en)">
+					comment = <"*For example: local information requirements; or additional metadata to align with FHIR. (en)">
+				>
+				["at0002.1"] = <
+					text = <"During the last 48 hours">
+					description = <"@ internal @">
+				>
+			>
+		>
+		["de"] = <
+			items = <
+				["at0000.1"] = <
+					text = <"Spanish Western Ontario and McMaster Universities Arthritis Index short-form (Spanish WOMAC SF)">
+					description = <"Der Western Ontario and McMaster Universities Arthritis Index (WOMAC) wird häufig bei der Bewertung von Hüft- und Kniearthrose eingesetzt. Es handelt sich um einen selbstverwalteten Fragebogen, der aus 24 Items besteht, die in 3 Unterskalen unterteilt sind:
+- Schmerz (5 Items): beim Gehen, Treppensteigen, im Bett, im Sitzen oder Liegen und beim aufrechten Stehen
+- Steifheit (2 Items): nach dem ersten Aufwachen und später am Tag
+- Körperliche Funktion (17 Items): Treppensteigen, Aufstehen aus dem Sitzen, Stehen, Bücken, Gehen, Ein- und Aussteigen aus dem Auto, Einkaufen, Socken an- und ausziehen, Aufstehen aus dem Bett, Liegen im Bett, Ein- und Aussteigen aus der Badewanne, Sitzen, Auf- und Absteigen von der Toilette, schwere häusliche Aufgaben, leichte häusliche Aufgaben
+Der WOMAC-Index wurde 1982 an den Universitäten Western Ontario und McMaster entwickelt. Der WOMAC ist in über 65 Sprachen verfügbar und wurde sprachlich validiert. ">
+				>
+				["at0014.1"] = <
+					text = <"Nachts im Bett">
+					description = <"">
+				>
+				["at0016.1"] = <
+					text = <"Aufrechtes Stehen">
+					description = <"">
+				>
+				["at0005.1"] = <
+					text = <"Steifheit">
+					description = <"">
+				>
+				["at0017.1"] = <
+					text = <"Morgensteifigkeit">
+					description = <"*Original question: How severe is your stiffness after first wakening in the morning? (en)">
+				>
+				["at0018.1"] = <
+					text = <"Steifheit, die später am Tag auftritt">
+					description = <"">
+					comment = <"*Original question: How severe is your stiffness after sitting, lying, or resting later in the day? (en)">
+				>
+				["at0022.1"] = <
+					text = <"Stehen">
+					description = <"">
+				>
+				["at0023.1"] = <
+					text = <"Bücken zum Boden">
+					description = <"">
+				>
+				["at0028.1"] = <
+					text = <"Im Bett liegend">
+					description = <"">
+				>
+				["at0029.1"] = <
+					text = <"Socken ausziehen">
+					description = <"">
+				>
+				["at0030.1"] = <
+					text = <"Aufstehen aus dem Bett">
+					description = <"">
+				>
+				["at0031.1"] = <
+					text = <"Einsteigen in die oder Aussteigen aus der Badewanne">
+					description = <"">
+				>
+				["at0032.1"] = <
+					text = <"Sitzen">
+					description = <"">
+				>
+				["at0034.1"] = <
+					text = <"Schwere häusliche Pflichten">
+					description = <"">
+				>
+				["at0035.1"] = <
+					text = <"Leichte häusliche Pflichten">
+					description = <"">
+				>
+				["at0036.1"] = <
+					text = <"Gesamtpunktzahl">
+					description = <"">
+				>
+				["at0000"] = <
+					text = <"*Western Ontario and McMaster Universities Arthritis Index (WOMAC) (en)">
+					description = <"Der Western Ontario and McMaster Universities Arthritis Index (WOMAC) wird häufig bei der Bewertung von Hüft- und Kniearthrose eingesetzt. Es handelt sich um einen selbstverwalteten Fragebogen, der aus 24 Items besteht, die in 3 Unterskalen unterteilt sind:
+- Schmerz (5 Items): beim Gehen, Treppensteigen, im Bett, im Sitzen oder Liegen und beim aufrechten Stehen
+- Steifheit (2 Items): nach dem ersten Aufwachen und später am Tag
+- Körperliche Funktion (17 Items): Treppensteigen, Aufstehen aus dem Sitzen, Stehen, Bücken, Gehen, Ein- und Aussteigen aus dem Auto, Einkaufen, Socken an- und ausziehen, Aufstehen aus dem Bett, Liegen im Bett, Ein- und Aussteigen aus der Badewanne, Sitzen, Auf- und Absteigen von der Toilette, schwere häusliche Aufgaben, leichte häusliche Aufgaben
+Der WOMAC-Index wurde 1982 an den Universitäten Western Ontario und McMaster entwickelt. Der WOMAC ist in über 65 Sprachen verfügbar und wurde sprachlich validiert. ">
+				>
+				["at0001"] = <
+					text = <"Vorgeschichte">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Während der letzten 48 Stunden">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Schmerz">
+					description = <"*This section concern the amount of pain the patient currently experiencing due to arthritis in the hips and/or knees.
+
+Original introduction question: \"How much pain do you have?\" (en)">
+				>
+				["at0005"] = <
+					text = <"Steifheit">
+					description = <"">
+				>
+				["at0006"] = <
+					text = <"Körperliche Funktion">
+					description = <"*This section concern the patient’s physical function. By this it means the patient’s ability to move around and to look after himself.
+
+For each of the following activities, the patient should indicate the degree of difficulty he is currently experiencing due to arthritis in the hips and/or knees.
+
+Original introduction question: \"What degree of difficulty do you have with?\" (en)">
+				>
+				["at0007"] = <
+					text = <"Gehen auf einer ebenen Fläche">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Keine">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"Geringfügig">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Mäßig">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Schwere">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"Extrem">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"beim Treppensteigen oder -gehen">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"Nachts im Bett">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"Sitzen oder Liegen">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"Aufrechtes Stehen">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"Morgensteifigkeit">
+					description = <"*Original question: How severe is your stiffness after first wakening in the morning? (en)">
+				>
+				["at0018"] = <
+					text = <"Steifheit, die später am Tag auftritt">
+					description = <"">
+					comment = <"*Original question: How severe is your stiffness after sitting, lying, or resting later in the day? (en)">
+				>
+				["at0019"] = <
+					text = <"Treppe hinuntergehen">
+					description = <"">
+				>
+				["at0020"] = <
+					text = <"Treppe hinaufsteigen">
+					description = <"">
+				>
+				["at0021"] = <
+					text = <"Aufstehen aus dem Sitzen">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"Stehen">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"Bücken zum Boden">
+					description = <"">
+				>
+				["at0024"] = <
+					text = <"Gehen auf ebener Fläche">
+					description = <"">
+				>
+				["at0025"] = <
+					text = <"Einsteigen oder Aussteigen aus dem Auto">
+					description = <"">
+				>
+				["at0026"] = <
+					text = <"Einkaufen gehen">
+					description = <"">
+				>
+				["at0027"] = <
+					text = <"Socken anziehen">
+					description = <"">
+				>
+				["at0028"] = <
+					text = <"Im Bett liegend">
+					description = <"">
+				>
+				["at0029"] = <
+					text = <"Socken ausziehen">
+					description = <"">
+				>
+				["at0030"] = <
+					text = <"Aufstehen aus dem Bett">
+					description = <"">
+				>
+				["at0031"] = <
+					text = <"Einsteigen in die oder Aussteigen aus der Badewanne">
+					description = <"">
+				>
+				["at0032"] = <
+					text = <"Sitzen">
+					description = <"">
+				>
+				["at0033"] = <
+					text = <"Betreten oder Verlassen der Toilette">
+					description = <"">
+				>
+				["at0034"] = <
+					text = <"Schwere häusliche Pflichten">
+					description = <"">
+				>
+				["at0035"] = <
+					text = <"Leichte häusliche Pflichten">
+					description = <"">
+				>
+				["at0036"] = <
+					text = <"Gesamtpunktzahl">
+					description = <"">
+				>
+				["at0037"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0038"] = <
+					text = <"Erweiterung">
+					description = <"*Additional information required to extend the model with local content or to align with other reference models or formalisms. (en)">
+					comment = <"*For example: local information requirements; or additional metadata to align with FHIR. (en)">
+				>
+				["at0002.1"] = <
+					text = <"Während der letzten 48 Stunden">
+					description = <"@ internal @">
+				>
+			>
+		>
+		["fr"] = <
+			items = <
+				["at0000.1"] = <
+					text = <"Spanish Western Ontario and McMaster Universities Arthritis Index short-form (Spanish WOMAC SF)">
+					description = <"L'indice d'arthrite des universités Western Ontario et McMaster (WOMAC) est largement utilisé dans l'évaluation de l'arthrose de la hanche et du genou. Il s'agit d'un questionnaire auto-administré composé de 24 items divisés en 3 sous-échelles :
+- Douleur (5 items) : pendant la marche, dans les escaliers, au lit, en position assise ou couchée, et en position debout.
+- Raideur (2 items) : après le réveil et plus tard dans la journée
+- Fonction physique (17 items) : monter les escaliers, se lever d'une position assise, se tenir debout, se pencher, marcher, monter et descendre d'une voiture, faire les courses, mettre et enlever des chaussettes, se lever du lit, se coucher dans le lit, monter et sortir du bain, s'asseoir, monter et descendre des toilettes, tâches ménagères lourdes, tâches ménagères légères.
+L'indice WOMAC a été développé en 1982 par les universités Western Ontario et McMaster. WOMAC est disponible dans plus de 65 langues et a été validé linguistiquement. ">
+				>
+				["at0014.1"] = <
+					text = <"La nuit, au lit">
+					description = <"">
+				>
+				["at0016.1"] = <
+					text = <"Se tenir debout">
+					description = <"">
+				>
+				["at0005.1"] = <
+					text = <"Raideur">
+					description = <"Cette section concerne l'importance de la raideur articulaire (et non de la douleur) que le patient ressent actuellement dans ses hanches et/ou ses genoux.
+
+La raideur est une sensation de restriction ou de lenteur dans la facilité de mouvement des articulations.">
+				>
+				["at0017.1"] = <
+					text = <"Raideur matinale">
+					description = <"Question initiale : Quelle est l'importance de votre raideur après le réveil du matin ?">
+				>
+				["at0018.1"] = <
+					text = <"Raideur survenant plus tard dans la journée">
+					description = <"">
+					comment = <"*Original question: How severe is your stiffness after sitting, lying, or resting later in the day? (en)">
+				>
+				["at0022.1"] = <
+					text = <"Debout">
+					description = <"">
+				>
+				["at0023.1"] = <
+					text = <"Pencher en avant">
+					description = <"">
+				>
+				["at0028.1"] = <
+					text = <"Couché dans le lit">
+					description = <"">
+				>
+				["at0029.1"] = <
+					text = <"Enlever les chaussettes ou collants">
+					description = <"">
+				>
+				["at0030.1"] = <
+					text = <"Se lever du lit">
+					description = <"">
+				>
+				["at0031.1"] = <
+					text = <"Entrer et sortir de la baignoire">
+					description = <"">
+				>
+				["at0032.1"] = <
+					text = <"Assis">
+					description = <"">
+				>
+				["at0034.1"] = <
+					text = <"Tâches domestiques lourdes">
+					description = <"">
+				>
+				["at0035.1"] = <
+					text = <"Tâches domestiques légères">
+					description = <"Ce chapitre concerne la fonction physique du patient. Il s'agit de la capacité du patient à se déplacer et à s'occuper de lui-même.
+
+Pour chacune des activités suivantes, le patient doit indiquer le degré de difficulté qu'il éprouve actuellement en raison de l'arthrite des hanches et/ou des genoux.
+
+Question initiale d'introduction : \"Quelle est l'importance de la difficulté que vous éprouvez à:\" ">
+				>
+				["at0036.1"] = <
+					text = <"Score total">
+					description = <"">
+				>
+				["at0000"] = <
+					text = <"Western Ontario and McMaster Universities Arthritis Index (WOMAC)">
+					description = <"L'indice d'arthrite des universités Western Ontario et McMaster (WOMAC) est largement utilisé dans l'évaluation de l'arthrose de la hanche et du genou. Il s'agit d'un questionnaire auto-administré composé de 24 items divisés en 3 sous-échelles :
+- Douleur (5 items) : pendant la marche, dans les escaliers, au lit, en position assise ou couchée, et en position debout.
+- Raideur (2 items) : après le réveil et plus tard dans la journée
+- Fonction physique (17 items) : monter les escaliers, se lever d'une position assise, se tenir debout, se pencher, marcher, monter et descendre d'une voiture, faire les courses, mettre et enlever des chaussettes, se lever du lit, se coucher dans le lit, monter et sortir du bain, s'asseoir, monter et descendre des toilettes, tâches ménagères lourdes, tâches ménagères légères.
+L'indice WOMAC a été développé en 1982 par les universités Western Ontario et McMaster. WOMAC est disponible dans plus de 65 langues et a été validé linguistiquement. ">
+				>
+				["at0001"] = <
+					text = <"History">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"During the last 48 hours">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Douleur">
+					description = <"Cette section concerne l'intensité de la douleur ressentie par le patient en raison de l'arthrite des hanches et/ou des genoux.
+
+Question initiale d'introduction : \"Quelle est l'intensité de la douleur que vous ressentez ?\"">
+				>
+				["at0005"] = <
+					text = <"Raideur">
+					description = <"Cette section concerne l'importance de la raideur articulaire (et non de la douleur) que le patient ressent actuellement dans ses hanches et/ou ses genoux.
+
+La raideur est une sensation de restriction ou de lenteur dans la facilité de mouvement des articulations.">
+				>
+				["at0006"] = <
+					text = <"Fonction physique">
+					description = <"*This section concern the patient’s physical function. By this it means the patient’s ability to move around and to look after himself.
+
+For each of the following activities, the patient should indicate the degree of difficulty he is currently experiencing due to arthritis in the hips and/or knees.
+
+Original introduction question: \"What degree of difficulty do you have with?\" (en)">
+				>
+				["at0007"] = <
+					text = <"Marcher sur une surface plane">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Aucun">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"Minime">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Modérée">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Sévère">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"Très sévère">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"Monter ou descendre des escaliers">
+					description = <"">
+				>
+				["at0014"] = <
+					text = <"La nuit, au lit">
+					description = <"">
+				>
+				["at0015"] = <
+					text = <"Assis ou couché">
+					description = <"">
+				>
+				["at0016"] = <
+					text = <"Se tenir debout">
+					description = <"">
+				>
+				["at0017"] = <
+					text = <"Raideur matinale">
+					description = <"Question initiale : Quelle est l'importance de votre raideur après le réveil du matin ?">
+				>
+				["at0018"] = <
+					text = <"Raideur survenant plus tard dans la journée">
+					description = <"">
+					comment = <"*Original question: How severe is your stiffness after sitting, lying, or resting later in the day? (en)">
+				>
+				["at0019"] = <
+					text = <"Descente des escaliers">
+					description = <"">
+				>
+				["at0020"] = <
+					text = <"Monter les escaliers">
+					description = <"">
+				>
+				["at0021"] = <
+					text = <"Relever de la position assise">
+					description = <"">
+				>
+				["at0022"] = <
+					text = <"Debout">
+					description = <"">
+				>
+				["at0023"] = <
+					text = <"Pencher en avant">
+					description = <"">
+				>
+				["at0024"] = <
+					text = <"Marcher sur une surface plane">
+					description = <"">
+				>
+				["at0025"] = <
+					text = <"Entrer ou sortir de la voiture">
+					description = <"">
+				>
+				["at0026"] = <
+					text = <"Faire du shopping">
+					description = <"">
+				>
+				["at0027"] = <
+					text = <"Enfiler des chaussettes ou collants">
+					description = <"">
+				>
+				["at0028"] = <
+					text = <"Couché dans le lit">
+					description = <"">
+				>
+				["at0029"] = <
+					text = <"Enlever les chaussettes ou collants">
+					description = <"">
+				>
+				["at0030"] = <
+					text = <"Se lever du lit">
+					description = <"">
+				>
+				["at0031"] = <
+					text = <"Entrer et sortir de la baignoire">
+					description = <"">
+				>
+				["at0032"] = <
+					text = <"Assis">
+					description = <"">
+				>
+				["at0033"] = <
+					text = <"Entrer ou sortir des toilettes">
+					description = <"">
+				>
+				["at0034"] = <
+					text = <"Tâches domestiques lourdes">
+					description = <"">
+				>
+				["at0035"] = <
+					text = <"Tâches domestiques légères">
+					description = <"Ce chapitre concerne la fonction physique du patient. Il s'agit de la capacité du patient à se déplacer et à s'occuper de lui-même.
+
+Pour chacune des activités suivantes, le patient doit indiquer le degré de difficulté qu'il éprouve actuellement en raison de l'arthrite des hanches et/ou des genoux.
+
+Question initiale d'introduction : \"Quelle est l'importance de la difficulté que vous éprouvez à:\" ">
+				>
+				["at0036"] = <
+					text = <"Score total">
+					description = <"">
+				>
+				["at0037"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0038"] = <
+					text = <"Extension">
+					description = <"Informations supplémentaires nécessaires pour étendre le modèle avec un contenu local ou pour l'aligner sur d'autres modèles de référence ou formalismes.">
+					comment = <"Par exemple : exigences locales en matière d'information ou métadonnées supplémentaires pour s'aligner sur FHIR. ">
+				>
+				["at0002.1"] = <
+					text = <"Au cours des dernières 48 heures">
+					description = <"@ internal @">
+				>
+			>
+		>
+	>
