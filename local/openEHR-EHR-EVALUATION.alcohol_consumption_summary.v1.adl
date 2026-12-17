@@ -235,7 +235,7 @@ Niet te gebruiken voor het vastleggen van toediening van alcohol op andere wijze
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"CC297465A592B5BE0321B62E37D9E7EE">
+		["MD5-CAM-1.0.1"] = <"24f50adf9183e0135bb9c62e3a9ca75a">
 		["build_uid"] = <"fbe8337b-d5f5-4c8e-8986-beaba8eb82e8">
 		["revision"] = <"1.0.6">
 	>
@@ -245,7 +245,7 @@ definition
 		data matches {
 			ITEM_TREE[at0001] matches {    -- Tree
 				items cardinality matches {0..*; unordered} matches {
-					ELEMENT[at0089] occurrences matches {0..1} matches {    -- Overall status
+					ELEMENT[at0089] occurrences matches {0..1} matches {    -- Overall status XOXO
 						value matches {
 							DV_CODED_TEXT matches {
 								defining_code matches {
@@ -771,7 +771,7 @@ ontology
 					comment = <"For example: alcohol consumed as a hangover remedy eg 'hair of the dog'.">
 				>
 				["at0089"] = <
-					text = <"Overall status">
+					text = <"Overall status XOXO">
 					description = <"Statement about current consumption for all types of alcohol.">
 				>
 				["at0091"] = <
@@ -1007,7 +1007,7 @@ ontology
 					comment = <"For eksempel om individet \"reparerer\".">
 				>
 				["at0089"] = <
-					text = <"Overordnet status">
+					text = <"*Overall status XOXO (en)">
 					description = <"Utsagn om nåværende atferd og bruk for alle typer alkohol.">
 				>
 				["at0091"] = <
@@ -1243,7 +1243,7 @@ ontology
 					comment = <"Till exempel: alkohol som förbrukas som botemedel för baksmälla, t.ex. återställare">
 				>
 				["at0089"] = <
-					text = <"Övergripande status">
+					text = <"*Overall status XOXO (en)">
 					description = <"Beskrivning av aktuellt konsumtion för alla typer av alkohol.">
 				>
 				["at0091"] = <
@@ -1482,7 +1482,7 @@ ontology
 					comment = <"Zum Beispiel: Alkohol, der als Katermittel konsumiert wird, z.B. \"Konterbier\".">
 				>
 				["at0089"] = <
-					text = <"Allgemeiner Status">
+					text = <"*Overall status XOXO (en)">
 					description = <"Information zum aktuellen Alkoholkonsumverhalten für alle Arten von Alkohol.">
 				>
 				["at0091"] = <
@@ -1720,7 +1720,7 @@ ontology
 					comment = <"Par exemple : l'alcool consommé comme remède contre la gueule de bois.">
 				>
 				["at0089"] = <
-					text = <"Situation générale">
+					text = <"*Overall status XOXO (en)">
 					description = <"Déclaration sur la consommation actuelle pour tous les types d'alcool.">
 				>
 				["at0091"] = <
@@ -1956,7 +1956,7 @@ ontology
 					comment = <"Bijvoorbeeld: alcohol gedronken als een remedie tegen een kater.">
 				>
 				["at0089"] = <
-					text = <"Algemene status">
+					text = <"*Overall status XOXO (en)">
 					description = <"Uitspraak over huidige consumptie van alle typen alcohol.">
 				>
 				["at0091"] = <
